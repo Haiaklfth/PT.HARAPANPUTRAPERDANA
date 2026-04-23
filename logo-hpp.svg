@@ -1,0 +1,40 @@
+<svg width="760" height="180" viewBox="0 0 760 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="hppBlue" x1="34" y1="22" x2="174" y2="158" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0C67C7" />
+      <stop offset="1" stop-color="#0A3A78" />
+    </linearGradient>
+    <linearGradient id="hppGray" x1="100" y1="38" x2="151" y2="131" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3F8FE" />
+      <stop offset="1" stop-color="#BCC9D8" />
+    </linearGradient>
+    <filter id="softShadow" x="10" y="10" width="740" height="160" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0A3A78" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#softShadow)">
+    <g transform="translate(16 10)">
+      <path d="M102 20L170 37V88C170 115 153 139 126 151L102 162L78 151C51 139 34 115 34 88V37L102 20Z" fill="white"/>
+      <path d="M102 29L162 44V88C162 111 148 132 124 143L102 153L80 143C56 132 42 111 42 88V44L102 29Z" stroke="url(#hppBlue)" stroke-width="10"/>
+
+      <path d="M102 38L150 50V88C150 106 139 121 120 131L102 139V38Z" fill="url(#hppGray)"/>
+      <path d="M102 38L54 50V88C54 106 65 121 84 131L102 139V38Z" fill="white"/>
+
+      <path d="M102 50C116 50 128 57 135 68L127 75C122 68 113 64 102 64C86 64 73 77 73 93C73 109 86 122 102 122C118 122 131 109 131 93V89H142V93C142 115 124 133 102 133C80 133 62 115 62 93C62 71 80 50 102 50Z" fill="url(#hppBlue)"/>
+      <circle cx="102" cy="93" r="20" fill="white" stroke="url(#hppBlue)" stroke-width="8"/>
+
+      <rect x="96" y="55" width="12" height="76" rx="6" fill="url(#hppBlue)"/>
+      <rect x="64" y="87" width="76" height="12" rx="6" fill="url(#hppBlue)"/>
+      <path d="M102 70L107 82H120L110 89L114 101L102 94L90 101L94 89L84 82H97L102 70Z" fill="white"/>
+
+      <path d="M102 24L102 155" stroke="url(#hppBlue)" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+      <path d="M42 88H162" stroke="url(#hppBlue)" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+    </g>
+
+    <g transform="translate(214 36)">
+      <text x="0" y="70" fill="#0C67C7" font-family="Manrope, Arial, sans-serif" font-size="92" font-weight="800" letter-spacing="-4">HPP</text>
+      <text x="2" y="112" fill="#24384D" font-family="Manrope, Arial, sans-serif" font-size="27" font-weight="800" letter-spacing="0.5">PT. HARAPAN PUTRA PERDANA</text>
+    </g>
+  </g>
+</svg>

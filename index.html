@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="PT. Harapan Putra Perdana menyediakan solusi outsourcing, security service, maintenance EDC dan ATM, serta layanan teknis operasional perusahaan."
+    />
+    <script>
+      (function () {
+        if (window.location.protocol !== "file:") {
+          return;
+        }
+
+        var localhostUrl = "http://localhost/PUTRAHARAPANPERTAMA/";
+        var warning = document.createElement("div");
+
+        warning.setAttribute("role", "alert");
+        warning.style.cssText = [
+          "position:fixed",
+          "inset:0",
+          "z-index:9999",
+          "display:flex",
+          "align-items:center",
+          "justify-content:center",
+          "padding:24px",
+          "background:linear-gradient(180deg,#eef5fc 0%,#dfeaf7 100%)",
+          "font-family:'Plus Jakarta Sans',system-ui,sans-serif",
+          "color:#112031",
+          "text-align:left"
+        ].join(";");
+
+        warning.innerHTML =
+          '<div style="max-width:560px;padding:28px 30px;border-radius:24px;background:#ffffff;border:1px solid rgba(17,32,49,0.08);box-shadow:0 24px 60px rgba(12,41,82,0.16)">' +
+          '<strong style="display:block;font-size:1.25rem;color:#0a3a78;margin-bottom:12px">Buka website melalui server lokal</strong>' +
+          '<p style="margin:0 0 10px;line-height:1.7;color:#556477">Website ini tidak dirancang berjalan langsung dari <code>file://</code>. Sistem sedang memeriksa akses ke server lokal dan akan mengarahkan Anda ke versi <code>localhost</code> jika tersedia.</p>' +
+          '<p id="localServerStatus" style="margin:0;line-height:1.7;color:#556477">Memeriksa server lokal di <code>' + localhostUrl + "</code>...</p>" +
+          "</div>";
+
+        document.addEventListener("DOMContentLoaded", function () {
+          document.body.appendChild(warning);
+        });
+
+        var probe = new Image();
+        var resolved = false;
+        var statusMessage = function (message) {
+          var target = document.getElementById("localServerStatus");
+          if (target) {
+            target.innerHTML = message;
+          }
+        };
+        var finish = function (available) {
+          if (resolved) {
+            return;
+          }
+
+          resolved = true;
+
+          if (available) {
+            statusMessage(
+              'Server lokal terdeteksi. Mengalihkan ke <code>' + localhostUrl + "</code>..."
+            );
+            window.location.replace(localhostUrl);
+            return;
+          }
+
+          statusMessage(
+            'Server lokal tidak terdeteksi. Jalankan website melalui <code>http://localhost/PUTRAHARAPANPERTAMA/</code>, lalu muat ulang halaman ini.'
+          );
+        };
+
+        probe.onload = function () {
+          finish(true);
+        };
+
+        probe.onerror = function () {
+          finish(false);
+        };
+
+        probe.src = localhostUrl + "logo-hpp.svg?probe=" + Date.now();
+        window.setTimeout(function () {
+          finish(false);
+        }, 2500);
+      })();
+    </script>
+    <script>
+      (function () {
+        var storedTheme = null;
+
+        try {
+          storedTheme = window.localStorage.getItem("hpp-theme");
+        } catch (error) {
+          storedTheme = null;
+        }
+
+        if (storedTheme === "dark") {
+          document.documentElement.classList.add("theme-dark");
+        } else if (storedTheme === "light") {
+          document.documentElement.classList.add("theme-light");
+        }
+      })();
+    </script>
+    <title>PT. Harapan Putra Perdana</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="is-loading">
+    <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Loading website PT. Harapan Putra Perdana">
+      <div class="preloader__inner">
+        <strong class="preloader__brand">HPP</strong>
+        <p class="preloader__caption">PT. Harapan Putra Perdana</p>
+        <div class="preloader__bar" aria-hidden="true">
+          <span class="preloader__bar-fill" id="preloaderBar"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-shell" id="appShell">
+      <header class="site-header">
+        <div class="scroll-progress" aria-hidden="true">
+          <span id="scrollProgressBar"></span>
+        </div>
+        <div class="container nav-shell">
+          <a class="brand" href="#home" aria-label="PT. Harapan Putra Perdana">
+            <img class="brand-logo" src="logo-hpp.svg" alt="Logo PT. Harapan Putra Perdana" />
+          </a>
+
+          <button
+            type="button"
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Ganti tema"
+            aria-pressed="false"
+          >
+            <span class="theme-toggle__icon" aria-hidden="true">◐</span>
+            <span class="theme-toggle__label">Dark Mode</span>
+          </button>
+
+          <nav class="desktop-nav" id="navLinks" aria-label="Navigasi utama"></nav>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+            aria-label="Buka menu"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu" hidden>
+          <div class="container mobile-menu__inner" id="mobileMenuLinks"></div>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero-section section" id="home">
+          <div class="container hero-stack">
+            <div class="hero-copy">
+              <span class="hero-eyebrow">Established since 2019</span>
+              <h1>
+                Operasional Rapi.<br />
+                Bisnis Lebih Fokus.
+              </h1>
+              <p class="hero-description">
+                Outsourcing dan layanan teknis profesional yang efisien dan terpercaya.
+              </p>
+
+              <div class="hero-actions">
+                <a class="button button--primary button--large" href="#contact">
+                  Hubungi Kami
+                </a>
+                <button type="button" class="button button--secondary button--large" data-open-chat>
+                  Chat Sekarang
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-info" aria-label="Informasi tambahan perusahaan">
+              <article class="hero-info-card">
+                <span class="hero-info-label">Email</span>
+                <a class="hero-info-value" href="mailto:admin@harapanputraperdana.co.id">
+                  admin@harapanputraperdana.co.id
+                </a>
+                <p class="hero-info-meta">Respon cepat untuk konsultasi kebutuhan operasional perusahaan.</p>
+              </article>
+
+              <article class="hero-info-card">
+                <span class="hero-info-label">Lokasi</span>
+                <p class="hero-info-value">Bekasi</p>
+                <p class="hero-info-meta">
+                  Jl. Swadaya II No. 98-B, Jaticempaka, Pondok Gede, Kota Bekasi.
+                </p>
+              </article>
+
+              <article class="hero-info-card">
+                <span class="hero-info-label">Jam Operasional</span>
+                <p class="hero-info-value">Senin - Jumat</p>
+                <p class="hero-info-meta">09.00 - 17.00 WIB</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section--muted" id="about">
+          <div class="container">
+            <div class="section-intro">
+              <span class="section-label">Tentang Kami</span>
+              <h2>
+                Mitra bisnis profesional dan terpercaya untuk operasional perusahaan
+                modern.
+              </h2>
+            </div>
+
+            <div class="about-grid">
+              <div class="about-story">
+                <p>
+                  Sejak 2019, PT. Harapan Putra Perdana berfokus mendukung
+                  kebutuhan operasional klien melalui manajemen outsourcing,
+                  layanan keamanan, dan dukungan teknis terintegrasi.
+                </p>
+                <p>
+                  Perusahaan hadir sebagai partner yang membantu klien menjaga
+                  kualitas layanan lapangan, kestabilan operasional harian, dan
+                  kesiapan teknis dengan pendekatan yang disiplin serta solutif.
+                </p>
+
+                <div class="about-points">
+                  <div class="about-point">
+                    <span></span>
+                    <p>Solusi operasional berbasis kebutuhan nyata klien</p>
+                  </div>
+                  <div class="about-point">
+                    <span></span>
+                    <p>Kolaborasi yang cepat, jelas, dan bertanggung jawab</p>
+                  </div>
+                  <div class="about-point">
+                    <span></span>
+                    <p>Fokus pada konsistensi kualitas tenaga kerja dan layanan teknis</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="about-side">
+                <article class="vision-card">
+                  <span class="section-label">Visi</span>
+                  <p>"Menjadi mitra strategis nomor satu dalam memberikan solusi kebutuhan klien"</p>
+                </article>
+                <article class="vision-card">
+                  <span class="section-label">Misi</span>
+                  <p>"Menjadi perusahaan yang handal dan terpercaya di Indonesia"</p>
+                </article>
+              </div>
+            </div>
+
+            <div class="values-grid" id="valuesGrid"></div>
+          </div>
+        </section>
+
+        <section class="section" id="services">
+          <div class="container">
+            <div class="section-intro">
+              <span class="section-label">Layanan</span>
+              <h2>
+                Layanan inti yang membantu perusahaan menjaga performa operasional.
+              </h2>
+              <p class="section-description">
+                Solusi operasional yang dirancang untuk menjaga bisnis tetap efisien,
+                aman, dan siap berjalan stabil.
+              </p>
+            </div>
+
+            <div class="service-explorer">
+              <div class="service-tabs" id="serviceTabs" aria-label="Pilih kategori layanan"></div>
+              <div class="service-spotlight" id="serviceSpotlight"></div>
+            </div>
+
+            <div class="services-grid" id="servicesGrid"></div>
+          </div>
+        </section>
+
+        <section class="section section--muted" id="portfolio">
+          <div class="container">
+            <div class="section-intro">
+              <span class="section-label">Portfolio / Proyek</span>
+              <h2>
+                Contoh cakupan pekerjaan yang relevan untuk kebutuhan klien perusahaan.
+              </h2>
+              <p class="section-description">
+                Contoh proyek ini menunjukkan cara kerja kami yang cepat, rapi, dan
+                terukur untuk kebutuhan lapangan.
+              </p>
+            </div>
+
+            <div class="portfolio-spotlight" id="portfolioSpotlight"></div>
+            <div class="portfolio-grid" id="portfolioGrid"></div>
+          </div>
+        </section>
+
+        <section class="section" id="contact">
+          <div class="container">
+            <div class="section-intro">
+              <span class="section-label">Kontak</span>
+              <h2>Diskusikan kebutuhan operasional perusahaan Anda dengan tim kami.</h2>
+              <p class="section-description">
+                Sampaikan kebutuhan Anda, lalu tim kami akan menindaklanjuti dengan
+                cepat dan jelas.
+              </p>
+            </div>
+
+            <div class="contact-grid">
+              <div class="contact-panel">
+                <div class="contact-card">
+                  <span class="section-label">Email</span>
+                  <a href="mailto:admin@harapanputraperdana.co.id">
+                    admin@harapanputraperdana.co.id
+                  </a>
+                </div>
+                <div class="contact-card">
+                  <span class="section-label">Lokasi</span>
+                  <p>Bekasi</p>
+                  <small>
+                    Jl. Swadaya II No. 98-B, Jaticempaka, Pondok Gede, Kota Bekasi -
+                    Jawa Barat
+                  </small>
+                </div>
+                <div class="contact-card">
+                  <span class="section-label">Jam Kerja</span>
+                  <p>Senin - Jumat, 09.00 - 17.00 WIB</p>
+                  <a
+                    href="https://wa.me/6281111111111?text=Halo%20PT.%20Harapan%20Putra%20Perdana,%20saya%20ingin%20konsultasi%20terkait%20layanan."
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    WhatsApp Admin
+                  </a>
+                </div>
+              </div>
+
+              <form class="contact-form" id="contactForm">
+                <label>
+                  Nama
+                  <input type="text" name="name" placeholder="Nama lengkap" required />
+                </label>
+
+                <label>
+                  Email
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="nama@perusahaan.com"
+                    required
+                  />
+                </label>
+
+                <label>
+                  Kebutuhan
+                  <select name="need" id="needSelect"></select>
+                </label>
+
+                <label>
+                  Pesan
+                  <textarea
+                    name="message"
+                    rows="5"
+                    placeholder="Jelaskan kebutuhan operasional perusahaan Anda"
+                    required
+                  ></textarea>
+                </label>
+
+                <button type="submit" class="button button--primary button--large">
+                  Kirim Kebutuhan
+                </button>
+
+                <p class="contact-form__hint">
+                  Form ini akan membuka aplikasi email default Anda untuk mengirim
+                  detail kebutuhan ke tim kami.
+                </p>
+                <p class="form-status" id="formStatus" aria-live="polite"></p>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-grid">
+          <div class="footer-copy">
+            <img class="footer-logo" src="logo-hpp.svg" alt="Logo PT. Harapan Putra Perdana" />
+            <p class="footer-copy__name">PT. Harapan Putra Perdana</p>
+            <p class="footer-copy__description">
+              PT. Harapan Putra Perdana menyediakan layanan outsourcing, keamanan,
+              dan teknis operasional secara profesional.
+            </p>
+          </div>
+
+          <div class="footer-contact">
+            <p class="footer-heading">Informasi Kontak</p>
+            <div class="footer-contact__item">
+              <span class="footer-contact__label">Email</span>
+              <a href="mailto:admin@harapanputraperdana.co.id">
+                admin@harapanputraperdana.co.id
+              </a>
+            </div>
+            <div class="footer-contact__item">
+              <span class="footer-contact__label">Lokasi</span>
+              <p>Bekasi</p>
+            </div>
+            <div class="footer-contact__item">
+              <span class="footer-contact__label">Jam Kerja</span>
+              <small>Senin - Jumat, 09.00 - 17.00 WIB</small>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+
+    <div class="chatbot" id="chatbot">
+      <button type="button" class="chatbot-trigger" id="chatbotTrigger" aria-label="Buka HPP Assistant">
+        <span class="chatbot-trigger__dot"></span>
+        <span>HPP Assistant</span>
+      </button>
+
+      <div class="chatbot-panel" id="chatbotPanel" hidden>
+        <div class="chatbot-header">
+          <div>
+            <strong>HPP Assistant</strong>
+            <small>Jawaban cepat untuk calon klien</small>
+          </div>
+          <button type="button" class="chatbot-close" id="chatbotClose" aria-label="Tutup chatbot">
+            x
+          </button>
+        </div>
+
+        <div class="chatbot-body" id="chatbotMessages" aria-live="polite"></div>
+
+        <div class="chatbot-quick-actions" id="chatQuickActions"></div>
+
+        <form class="chatbot-form" id="chatbotForm">
+          <label class="sr-only" for="chatInput">Tulis kebutuhan Anda</label>
+          <input
+            id="chatInput"
+            type="text"
+            placeholder="Tulis kebutuhan Anda"
+            autocomplete="off"
+          />
+          <button type="submit">Kirim</button>
+        </form>
+      </div>
+    </div>
+
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Kembali ke atas" hidden>
+      Atas
+    </button>
+
+    <script src="script.js"></script>
+  </body>
+</html>
